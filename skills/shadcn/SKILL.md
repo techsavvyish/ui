@@ -16,8 +16,7 @@ A framework for building ui, components and design systems. Components are added
 > **Fork change:** this skill does not execute anything when it loads. Run the
 > command below yourself, with the pinned CLI version, to get the project context:
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 info --json
 ```
 
@@ -171,7 +170,7 @@ The injected project context contains these key fields:
 - **`iconLibrary`** → determines icon imports. Use `lucide-react` for `lucide`, `@tabler/icons-react` for `tabler`, etc. Never assume `lucide-react`.
 - **`resolvedPaths`** → exact file-system destinations for components, utils, hooks, etc.
 - **`framework`** → routing and file conventions (e.g. Next.js App Router vs Vite SPA).
-- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add date-fns@4.4.0` vs `npm install date-fns@4.4.0`).
+- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add` vs `npm install`), pinning exact versions.
 - **`preset`** → resolved preset code and values for the current project. Use `npx shadcn@4.24.1 preset resolve --json` when you only need preset information.
 
 See [cli.md — `info` command](./cli.md) for the full field reference.
@@ -180,8 +179,7 @@ See [cli.md — `info` command](./cli.md) for the full field reference.
 
 Run `npx shadcn@4.24.1 docs <component>` to get the URLs for a component's documentation, examples, and API reference. Fetch these URLs to get the actual content.
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 docs button dialog select
 ```
 

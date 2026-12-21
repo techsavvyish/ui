@@ -240,16 +240,14 @@ commit SHA first.
 
 Use the CLI to build source registries:
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 build
 npx shadcn@4.24.1 build registry.json --output public/r
 ```
 
 Use CLI commands to inspect the result:
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 list @acme
 npx shadcn@4.24.1 search @acme -q "login"
 npx shadcn@4.24.1 view @acme/login-form
@@ -259,8 +257,7 @@ npx shadcn@4.24.1 registry validate ./registry.json
 
 Use GitHub addresses directly for public GitHub registries:
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 list owner/repo
 npx shadcn@4.24.1 search owner/repo -q "login"
 npx shadcn@4.24.1 view owner/repo/item

@@ -197,8 +197,7 @@ export function ConfirmDialog({ title, description, onConfirm, children }) {
 
 ## Checking for Updates
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 add button --diff
 ```
 

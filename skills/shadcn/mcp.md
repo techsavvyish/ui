@@ -6,8 +6,7 @@ The CLI includes an MCP server that lets AI assistants search, browse, view, and
 
 ## Setup
 
-```bash
-set -euo pipefail
+```text
 npx shadcn@4.24.1 mcp        # start the MCP server (stdio)
 npx shadcn@4.24.1 mcp init   # write config for your editor
 ```
