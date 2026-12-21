@@ -37,24 +37,28 @@ If the DESIGN.md path can't be read (macOS privacy blocks `~/Downloads` and `~/D
 With a preset code from the user:
 
 ```bash
+set -euo pipefail
 npx shadcn@4.24.1 init --preset <code> --template vite --name <app> --no-monorepo -y
 ```
 
 Without one, pick the style whose geometry is closest to the DESIGN.md and pass it with `--base`:
 
 ```bash
+set -euo pipefail
 npx shadcn@4.24.1 init --base base --preset <style> --template vite --name <app> --no-monorepo -y
 ```
 
 When the user asks for UI SDK, pass `--base ui-sdk`, with or without a preset code. Then read [rules/ui-sdk.md](./rules/ui-sdk.md) before writing any code:
 
 ```bash
+set -euo pipefail
 npx shadcn@4.24.1 init --base ui-sdk --preset <style> --template vite --name <app> --no-monorepo -y
 ```
 
 Then:
 
 ```bash
+set -euo pipefail
 cd <app>
 npx shadcn@4.24.1 info --json
 ```
@@ -81,6 +85,7 @@ State the choice and the reason in one line ("Picked maia: 40px controls, 12–1
 ## Step 2: Install Everything
 
 ```bash
+set -euo pipefail
 npx shadcn@4.24.1 add --all -y
 ls <resolvedPaths.ui>/*.tsx | wc -l
 ```
@@ -94,7 +99,7 @@ Then wire up the providers in the app root:
 
 Then typecheck the app sources. In Vite apps, the root `tsc --noEmit` checks nothing because the root tsconfig only has project references:
 
-```bash
+```text
 npx tsc -p tsconfig.app.json --noEmit   # Vite.
 npx tsc --noEmit                        # Next.js.
 ```
@@ -195,6 +200,7 @@ A DESIGN.md radius scale rarely fits the `--radius` multipliers. Pin each step i
 Replace the existing `--radius-*` lines in `@theme inline` rather than adding a second block. Confirm the classes for the installed style:
 
 ```bash
+set -euo pipefail
 grep -ohE "rounded-(\[[^ \"]+\]|[a-z0-9]+)" <ui>/*.tsx | sort | uniq -c
 ```
 
@@ -217,7 +223,8 @@ Override Tailwind's shadow scale in `@theme`, not `@theme inline`. Copy multi-la
 Brand fonts are usually licensed. Use the substitutes the DESIGN.md names, installed from Fontsource with the project's package manager, and import every face you reference at the top of the CSS file (below `@layer ui-sdk;` in a UI SDK project):
 
 ```bash
-npm install @fontsource-variable/inter @fontsource-variable/cormorant-garamond @fontsource-variable/jetbrains-mono
+set -euo pipefail
+npm install @fontsource-variable/inter@5.3.2 @fontsource-variable/cormorant-garamond@5.3.1 @fontsource-variable/jetbrains-mono@5.3.1
 ```
 
 ```css
@@ -363,7 +370,7 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 
 ### Coverage check
 
-```bash
+```text
 node <skill-dir>/scripts/showcase-coverage.mjs src/components/ui src   # Vite.
 node <skill-dir>/scripts/showcase-coverage.mjs components/ui app      # Next.js.
 ```

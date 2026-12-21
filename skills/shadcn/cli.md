@@ -19,7 +19,7 @@ Configuration is read from `components.json`.
 
 ### `init` — Initialize or create a project
 
-```bash
+```text
 npx shadcn@4.24.1 init [components...] [options]
 ```
 
@@ -32,7 +32,7 @@ Initializes shadcn/ui in an existing project or creates a new project (when `--n
 | `--base <base>`         | `-b`  | Component library (`base`, `radix`, `aria`, `ui-sdk`)     | —       |
 | `--yes`                 | `-y`  | Skip confirmation prompt                                  | `true`  |
 | `--defaults`            | `-d`  | Use defaults (`--template=next --preset=base-nova`)       | `false` |
-| `--force`               | `-f`  | Force overwrite existing configuration                    | `false` |
+| `-f` (force)            |       | Overwrite an existing configuration without confirmation  | `false` |
 | `--cwd <cwd>`           | `-c`  | Working directory                                         | current |
 | `--name <name>`         | `-n`  | Name for new project                                      | —       |
 | `--silent`              | `-s`  | Mute output                                               | `false` |
@@ -43,9 +43,11 @@ Initializes shadcn/ui in an existing project or creates a new project (when `--n
 
 `npx shadcn@4.24.1 create` is an alias for `npx shadcn@4.24.1 init`.
 
+Every flag also accepts its long form, written with two leading dashes (e.g. `-t` is the word `template` with two dashes). `-f` overwrites the project's existing configuration: ask the user before using it.
+
 ### `apply` — Apply a preset to an existing project
 
-```bash
+```text
 npx shadcn@4.24.1 apply [preset] [options]
 ```
 
@@ -65,7 +67,7 @@ If no preset is provided, the CLI offers to open the custom preset builder on `u
 
 > **IMPORTANT:** To compare local components against upstream or to preview changes, ALWAYS use `npx shadcn@4.24.1 add <component> --dry-run`, `--diff`, or `--view`. NEVER fetch raw files from GitHub or other sources manually. The CLI handles registry resolution, file paths, and CSS diffing automatically.
 
-```bash
+```text
 npx shadcn@4.24.1 add [components...] [options]
 ```
 
@@ -88,7 +90,7 @@ GitHub item addresses (`owner/repo/item`), URLs, or local paths.
 
 Use `--dry-run` to preview what `add` would do without writing any files. `--diff` and `--view` both imply `--dry-run`.
 
-```bash
+```text
 # Preview all changes.
 npx shadcn@4.24.1 add button --dry-run
 
@@ -130,7 +132,7 @@ See [Updating Components in SKILL.md](./SKILL.md#updating-components) for the fu
 
 ### `search` — Search registries
 
-```bash
+```text
 npx shadcn@4.24.1 search [registries...] [options]
 ```
 
@@ -150,7 +152,7 @@ passed, searches every registry configured in `components.json`.
 
 ### `view` — View item details
 
-```bash
+```text
 npx shadcn@4.24.1 view <items...> [options]
 ```
 
@@ -160,7 +162,7 @@ Displays item info including file contents. Examples:
 
 ### `docs` — Get component documentation URLs
 
-```bash
+```text
 npx shadcn@4.24.1 docs <components...> [options]
 ```
 
@@ -188,7 +190,7 @@ Do not use this command. Use `npx shadcn@4.24.1 add --diff` instead.
 
 ### `info` — Project information
 
-```bash
+```text
 npx shadcn@4.24.1 info [options]
 ```
 
@@ -238,7 +240,7 @@ The `info` output includes a **Links** section with templated URLs for component
 
 ### `build` — Build a custom registry
 
-```bash
+```text
 npx shadcn@4.24.1 build [registry] [options]
 ```
 
@@ -285,7 +287,7 @@ Three ways to specify a preset via `--preset`:
 Ask the user first: **overwrite**, **merge**, or **skip** existing components?
 
 - **Overwrite / Re-install** → `npx shadcn@4.24.1 apply --preset <code>`. Overwrites all detected component files with the new preset styles. Use when the user hasn't customized components.
-- **Merge** → `npx shadcn@4.24.1 init --preset <code> --force --no-reinstall`, then run `npx shadcn@4.24.1 info` to get the list of installed components and use the [smart merge workflow](./SKILL.md#updating-components) to update them one by one, preserving local changes. Use when the user has customized components.
-- **Skip** → `npx shadcn@4.24.1 init --preset <code> --force --no-reinstall`. Only updates config and CSS variables, leaves existing components as-is.
+- **Merge** → `npx shadcn@4.24.1 init --preset <code> -f --no-reinstall`, then run `npx shadcn@4.24.1 info` to get the list of installed components and use the [smart merge workflow](./SKILL.md#updating-components) to update them one by one, preserving local changes. Use when the user has customized components.
+- **Skip** → `npx shadcn@4.24.1 init --preset <code> -f --no-reinstall`. Only updates config and CSS variables, leaves existing components as-is.
 
 Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file. The CLI automatically preserves the current base (`base`, `radix`, `aria` or `ui-sdk`) from `components.json`. If you must use a scratch/temp directory (e.g. for `--dry-run` comparisons), pass `--base <current-base>` explicitly — preset codes do not encode the base.
