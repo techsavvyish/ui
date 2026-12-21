@@ -63,7 +63,7 @@ import { ThemeProvider } from "next-themes"
 
 ## Changing the Theme
 
-```bash
+```text
 # Apply a preset code from ui.shadcn.com.
 npx shadcn@4.24.1 apply --preset a2r6bw
 
@@ -74,7 +74,7 @@ npx shadcn@4.24.1 apply a2r6bw
 npx shadcn@4.24.1 apply --preset nova
 
 # Preserve existing components instead.
-npx shadcn@4.24.1 init --preset nova --force --no-reinstall
+npx shadcn@4.24.1 init --preset nova -f --no-reinstall
 
 # Use a custom theme URL.
 npx shadcn@4.24.1 apply --preset "https://ui.shadcn.com/init?base=radix&style=nova&theme=blue&..."
@@ -197,13 +197,13 @@ export function ConfirmDialog({ title, description, onConfirm, children }) {
 
 ## Checking for Updates
 
-```bash
+```text
 npx shadcn@4.24.1 add button --diff
 ```
 
 To preview exactly what would change before updating, use `--dry-run` and `--diff`:
 
-```bash
+```text
 npx shadcn@4.24.1 add button --dry-run        # see all affected files
 npx shadcn@4.24.1 add button --diff button.tsx # see the diff for a specific file
 ```
